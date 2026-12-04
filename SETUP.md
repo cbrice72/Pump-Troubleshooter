@@ -8,7 +8,6 @@ This document lists the necessary steps to set up an Ubuntu 22.04 development en
     - [*VM*](#vm)
     - [*WSL*](#wsl)
 - [Preparing Your Development Environment](#preparing-your-development-environment)
-    - [*Proxy Settings*](#proxy-settings)
     - [*System Updates and Required Packages*](#system-updates-and-required-packages)
     - [*Required Drivers and Permissions*](#required-drivers-and-permissions)
 - [Project Software](#project-software)
@@ -56,21 +55,7 @@ I also recommend you allocate more cores and RAM to your VM; this can be done in
 
 ## Preparing Your Development Environment
 
-### *Proxy Settings*
-
-Open `/etc/apt/apt.conf` (requires sudo) and add the following line with your proxy details. Note that the address *must* include the leading "http://" (e.g., `http://proxy.noc.titech.ac.jp:3128`).
-
-```txt
-Acquire::http::Proxy "<address>:<port>";
-```
-
 #### **Git**
-
-If you already have Git installed, go ahead and configure its proxy now. If not, remember to do so after the `sudo apt install` step in the next section. Note that the address *must* include the leading "http://".
-
-```bash
-git config --global http.proxy <address>:<port>
-```
 
 To download the required submodules (i.e., copy other repositories used as dependencies), run the following.
 
@@ -124,8 +109,6 @@ chmod +x qt-unified-linux-x64-<ver>-online.run
 ./qt-unified-linux-x64-<ver>-online.run
 ```
 
-> ***NOTE:*** If you're behind a proxy, open the settings menu (bottom left) and select "Manual proxy configuration". Enter your proxy settings **without** the preceding `http://` (e.g., HTTP proxy: `proxy.noc.titech.ac.jp` Port: `3128`).
-
 Login and follow the installation procedure, being mindful of the following:
 
 - At the "Installation Folder" step, select "Qt Design Studio" and "Qt 6.x for desktop development".
@@ -152,12 +135,10 @@ Upon opening Qt Creator, you may get an error that there is no valid license ava
     sudo /opt/Qt/MaintenanceTool
     ```
 
-2. Wait for the "Performing license check" message to give you the "Cancel" prompt, cancel it, then open the settings menu and select "Manual proxy configuration".
-    - Since Qt Maintenance Tool is technically a different app, the proxy settings you entered in Qt Installer may not be set correctly.
-3. Click "Retry", then login once the initial check finishes.
-4. Select "Update components", then click "Next".
+2. Wait for the "Performing license check" message to fail, then log in.
+3. Select "Update components", then click "Next".
     - Once the operation finishes, you may get a message saying that there are no further updates required. This is fine -- your license info was still updated.
-5. Close Qt Maintenance Tool.
+4. Close Qt Maintenance Tool.
 
 You should now be able to use Qt Creator.
 
